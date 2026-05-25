@@ -9,12 +9,12 @@ int main() {
     Operador operadorRed(miRed); // Vinculamos el operador a nuestra red
     int opcion;
 
-    // Carga inicial automatica para pruebas rápidas
+    string archivoActual = "topologia_basica.txt";
+
     miRed.agregarEnlace("A", "B", 4);
     miRed.agregarEnlace("A", "C", 10);
     miRed.agregarEnlace("B", "C", 3);
 
-    // Mensaje de inicio / Boot de la IA ANDI
     cout << "=============================================================\n";
     cout << "   __    _  _  ____   _  \n";
     cout << "  /__\\  ( \\( )(  _ \\ ( ) \n";
@@ -35,7 +35,10 @@ int main() {
         cout << " 5 > [Monitoreo] Ver las tablas de costos de los Enrutadores\n";
         cout << " 6 > [Archivos]  Cargar topologia externa (.txt)\n";
         cout << " 7 > [Creditos]  Informacion del Desarrollador e Institucion\n";
+        cout << " 8 > [Guardar]   Respaldar / Exportar cambios actuales en disco\n";
+        cout << " 9 > [Trafico]  Modificar costo / metrica de un enlace existente\n";
         cout << " 0 > [Apagar]    Cerrar conexion con la IA ANDI\n";
+        cout << "                 (Recuerda guardar tus archivos antes de salir)\n";
         cout << "===============================================================\n";
         cout << "[ANDI]: Por favor, introduce el numero de la accion a ejecutar: ";
         cin >> opcion;
@@ -100,20 +103,20 @@ int main() {
             std::cin >> subOpcion;
 
             if (subOpcion == 1) {
-                miRed.cargarDesdeArchivo("topologia_basica.txt");
+                miRed.cargarDesdeArchivo("topologia_1.txt");
                 std::cout << "[ANDI]: Escenario basico importado.\n";
             } else if (subOpcion == 2) {
-                miRed.cargarDesdeArchivo("topologia_intermedia.txt");
+                miRed.cargarDesdeArchivo("topologia_2.txt");
                 std::cout << "[ANDI]: Escenario intermedio importado.\n";
             } else if (subOpcion == 3) {
-                miRed.cargarDesdeArchivo("topologia_compleja.txt");
+                miRed.cargarDesdeArchivo("topologia_3.txt");
                 std::cout << "[ANDI]: Escenario de alta complejidad importado con exito.\n";
             } else {
                 std::cout << "[ANDI]: [ERROR] Opcion invalida en el gestor de archivos.\n";
             }
             break;
 
-        case 7: // <--- Sección de Créditos Sorpresa
+        case 9:
             cout << "=============================================================\n";
             cout << "                     CREDITOS DEL PROYECTO                   \n";
             cout << "=============================================================\n";
@@ -132,6 +135,43 @@ int main() {
             cout << "=============================================================\n";
             break;
 
+        case 7:
+            std::cout << "\n[ANDI]: Menu de Respaldo de Infraestructura Logica.\n";
+            std::cout << "1. Sobreescribir archivo actual (" << archivoActual << ")\n";
+            std::cout << "2. Guardar en un nuevo archivo personalizado (.txt)\n";
+            std::cout << "Seleccione una opcion: ";
+            std::cin >> subOpcion;
+
+            if (subOpcion == 1) {
+                miRed.guardarEnArchivo(archivoActual);
+                std::cout << "[ANDI]: ¡Hecho! El archivo '" << archivoActual << "' ha sido actualizado permanentemente.\n";
+            } else if (subOpcion == 2) {
+                std::string nuevoNombre;
+                std::cout << "[ANDI]: Ingrese el nombre del nuevo archivo (ej: mi_red_nueva.txt): ";
+                std::cin >> nuevoNombre;
+                miRed.guardarEnArchivo(nuevoNombre);
+                archivoActual = nuevoNombre; // Ahora ANDI recordará que estás trabajando en este nuevo plano
+                std::cout << "[ANDI]: ¡Excelente! Nueva topologia creada bajo el nombre: " << nuevoNombre << "\n";
+            } else {
+                std::cout << "[ANDI]: [ERROR] Comando de guardado cancelado por opcion invalida.\n";
+            }
+            break;
+
+        case 8:
+            std::cout << "[ANDI]: Modulo de reconfiguracion de costos metricos activos.\n";
+            std::cout << "        Ingrese el nodo origen: ";
+            std::cin >> orig;
+            std::cout << "        Ingrese el nodo destino: ";
+            std::cin >> dest;
+            std::cout << "        Ingrese el NUEVO costo del enlace: ";
+            std::cin >> costo;
+
+            if (operadorRed.validarModificacionCosto(orig, dest, costo)) {
+                miRed.agregarEnlace(orig, dest, costo); // Reutiliza el método para sobreescribir el costo
+                std::cout << "[ANDI]: Modificacion exitosa. Las tablas de enrutamiento se han recalculado.\n";
+            }
+            break;
+
         default:
             if (opcion != 0) {
                 cout << "[ANDI]: Comando no reconocido. Por favor intenta de nuevo.\n";
@@ -140,10 +180,9 @@ int main() {
         }
     } while (opcion != 0);
 
-    // Cierre ordenado de la simulación de IA
     cout << "\n=============================================================\n";
     cout << "[ANDI]: Finalizando procesos logicos y liberando memoria vectors...\n";
-    cout << "[ANDI]: Desconectando interfaz. ¡Buen trabajo, hasta pronto!\n";
+    cout << "[ANDI]: Desconectando interfaz. ¡Buen trabajo, Jose Alejandro!\n";
     cout << "=============================================================\n";
 
     return 0;

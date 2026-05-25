@@ -27,6 +27,8 @@ public:
 
     int obtenerIndicePublico(std::string nombre) { return obtenerIndice(nombre); }
     const std::vector<Enrutador>& getEnrutadores() const { return enrutadores; }
+
+    void guardarEnArchivo(std::string rutaArchivo);
 };
 
 #endif // RED_H

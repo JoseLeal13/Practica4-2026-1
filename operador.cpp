@@ -57,3 +57,38 @@ bool Operador::validarEliminacionEnrutador(const std::string& nombre) {
     }
     return true;
 }
+
+bool Operador::validarModificacionCosto(const std::string& origen, const std::string& destino, int nuevoCosto) {
+    // Regla 1: El costo debe ser positivo
+    if (nuevoCosto <= 0) {
+        std::cout << "[ERROR OPERADOR]: El nuevo costo debe ser estrictamente positivo (> 0).\n";
+        return false;
+    }
+
+    int idxOrigen = redMonitoreada.obtenerIndicePublico(origen);
+    int idxDestino = redMonitoreada.obtenerIndicePublico(destino);
+
+    // Regla 2: Los nodos deben existir
+    if (idxOrigen == -1 || idxDestino == -1) {
+        std::cout << "[ERROR OPERADOR]: Uno o ambos enrutadores no existen en la topologia.\n";
+        return false;
+    }
+
+    // Regla 3: Verificar si realmente son vecinos actuales
+    const auto& vecinos = redMonitoreada.getEnrutadores()[idxOrigen].getVecinos();
+    bool existeEnlace = false;
+    for (const auto& vecino : vecinos) {
+        if (vecino == destino) {
+            existeEnlace = true;
+            break;
+        }
+    }
+
+    if (!existeEnlace) {
+        std::cout << "[ERROR OPERADOR]: No se puede modificar el costo porque NO existe un enlace directo entre ["
+                  << origen << "] y [" << destino << "].\n";
+        return false;
+    }
+
+    return true;
+}

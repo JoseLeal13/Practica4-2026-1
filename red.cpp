@@ -182,3 +182,30 @@ void Red::mostrarTablasRed() {
         std::cout << "-----------------------\n";
     }
 }
+
+void Red::guardarEnArchivo(std::string rutaArchivo) {
+    std::ofstream archivo(rutaArchivo);
+    if (!archivo.is_open()) {
+        std::cout << "[ERROR]: No se pudo abrir el archivo para guardar los datos.\n";
+        return;
+    }
+
+    for (const auto& enrutador : enrutadores) {
+        std::string origen = enrutador.getNombre();
+        const auto& vecinos = enrutador.getVecinos();
+        const auto& costos = enrutador.getCostosEnlaces();
+
+        for (size_t i = 0; i < vecinos.size(); ++i) {
+            std::string destino = vecinos[i];
+            int costo = costos[i];
+
+            // Para evitar duplicar el enlace bidireccional en el archivo de texto
+            // (por ejemplo, guardar A->B y luego B->A), solo guardamos si origen < destino
+            if (origen < destino) {
+                archivo << origen << " " << destino << " " << costo << "\n";
+            }
+        }
+    }
+
+    archivo.close();
+}

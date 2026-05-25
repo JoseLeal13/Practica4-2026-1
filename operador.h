@@ -20,6 +20,9 @@ public:
 
     // Regla 3: Validar si es seguro eliminar un enrutador completo
     bool validarEliminacionEnrutador(const std::string& nombre);
+
+    // Regla 4: Validad si es seguro cambiar el costo entre 2 nodos
+    bool validarModificacionCosto(const std::string& origen, const std::string& destino, int nuevoCosto);
 };
 
 #endif // OPERADOR_H

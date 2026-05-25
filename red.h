@@ -24,6 +24,9 @@ public:
     void obtenerMejorCamino(std::string origen, std::string destino);
     void cargarDesdeArchivo(std::string rutaArchivo);
     void mostrarTablasRed();
+
+    int obtenerIndicePublico(std::string nombre) { return obtenerIndice(nombre); }
+    const std::vector<Enrutador>& getEnrutadores() const { return enrutadores; }
 };
 
 #endif // RED_H

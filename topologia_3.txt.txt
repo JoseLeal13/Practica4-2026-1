@@ -1,0 +1,14 @@
+Medellin Bogota 15
+Medellin Cali 12
+Medellin Turbo 6
+Bogota Cali 8
+Bogota Bucaramanga 10
+Bogota Villavicencio 5
+Cali Pasto 7
+Bucaramanga Cucuta 4
+Bucaramanga Medellin 18
+Cucuta Bogota 22
+Turbo Monteria 5
+Monteria Cartagena 4
+Cartagena Barranquilla 3
+Barranquilla Bucaramanga 14

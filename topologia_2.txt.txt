@@ -1,0 +1,6 @@
+Core1 Core2 2
+Core1 Sucursal_Norte 5
+Core1 Sucursal_Sur 8
+Core2 Sucursal_Oriente 4
+Core2 Sucursal_Occidente 6
+Sucursal_Norte Sucursal_Oriente 3
